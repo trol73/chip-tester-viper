@@ -1,0 +1,175 @@
+const KEY_UP    = 0x01
+const KEY_DOWN  = 0x02
+const KEY_LEFT  = 0x04
+const KEY_RIGHT = 0x08
+const KEY_ENTER = 0x10
+
+const FONT_5x7   = 7
+const FONT_13x15 = 15
+
+const BUS_END = 0xff
+const BUS_TABLE_END = 0xfe
+
+inline proc uartRead() -> (b: r0) {
+	syscall 0x00
+}
+
+inline proc uartTryRead() -> (b: r0) {
+	syscall 0x01
+}
+
+inline proc uartWrite(b: r0) {
+	syscall 0x02
+}
+
+inline proc setColor(color: RX) {
+	syscall 0x03
+}
+
+inline proc setBackground(color: RX) {
+	syscall 0x04
+}
+
+inline proc setFont(font: r0) {
+	syscall 0x05
+}
+
+inline proc drawRect(x: r0, y: r1, width: r2, height: r3) {
+	syscall 0x06
+}
+
+inline proc fillRect(x: r0, y: r1, width: r2, height: r3) {
+	syscall 0x07
+}
+
+inline proc drawCircle(x: r0, y: r1, r: r2) {
+	syscall 0x08
+}
+
+inline proc fillCircle(x: r0, y: r1, r: r2) {
+	syscall 0x09
+}
+
+inline proc drawLine(x0: r0, y0: r1, x1: r2, y1: r3) {
+	syscall 0x0A
+}
+
+inline proc drawLineTo(x: r0, y: r1) {
+	syscall 0x0B
+}
+
+inline proc drawCharXY(x: r0, y: r1, ch: r2) {
+	syscall 0x0C
+}
+
+inline proc fillCharXY(x: r0, y: r1, ch: r2) {
+	syscall 0x0D
+}
+
+inline proc drawChar(ch: r0) {
+	syscall 0x0E
+}
+
+inline proc fillChar(ch: r0) {
+	syscall 0x0F
+}
+
+inline proc drawString(x: r0, y: r1, s: RX) {
+	syscall 0x10
+}
+
+inline proc fillString(x: r0, y: r1, s: RX) {
+	syscall 0x11
+}
+
+inline proc fillHexByte(x: r0, y: r1, b: r2) {
+	syscall 0x12
+}
+
+inline proc fillHexWord(x: r0, y: r1, w: RX) {
+	syscall 0x13
+}
+
+inline proc fillWord(x: r0, y: r1, w: RX) {
+	syscall 0x14
+}
+
+inline proc keyRead() -> (key: r0) {
+	syscall 0x15
+}
+
+inline proc keyWait() -> (key: r0) {
+	syscall 0x16
+}
+
+
+
+inline proc pinOutput(p: r0) {
+	syscall 0x17
+}
+
+inline proc pinInput(p: r0) {
+	syscall 0x18
+}
+
+inline proc pinSet(p: r0) {
+	syscall 0x19
+}
+
+inline proc pinClr(p: r0) {
+	syscall 0x1A
+}
+
+inline proc pinToggle(p: r0) { ; -> CF
+	syscall 0x1B
+}
+
+inline proc pinGet(p: r0) -> (res: r0) { ; -> CF
+	syscall 0x1C
+}
+
+inline proc busesDefine(data: RX) {
+	syscall 0x1D
+}
+
+inline proc busOutput(bus: r0) {
+	syscall 0x1E
+}
+
+inline proc busInput(bus: r0) {
+	syscall 0x1F
+}
+
+inline proc busInputReset(bus: r0) {
+	syscall 0x20
+}
+
+inline proc busWrite(bus: r0, v: r1) {
+	syscall 0x21
+}
+
+inline proc busRead(bus: r0) -> (res: r0) {
+	syscall 0x22
+}
+
+inline proc powerDisable() {
+	syscall 0x23
+}
+
+inline proc powerPlus(p: r0) { ; -> (ZF)
+	syscall 0x24
+}
+
+inline proc powerMinus(p: r0) { ; -> (ZF)
+	syscall 0x25
+}
+
+inline proc disableChip() {
+	syscall 0x26
+}
+
+
+
+inline proc copyPrgToMem(dest: RY, src: RZ, len: r1) {
+	cpb
+}

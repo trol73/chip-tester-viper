@@ -1,0 +1,47 @@
+
+pin A0 = 30
+pin A1 = 31
+pin A2 = 32
+pin A3 = 33
+pin A4 = 34
+pin A5 = 35
+pin A6 = 36
+pin A7 = 37
+pin A8 = 38
+pin A9 = 39
+pin A10 = 40
+pin A11 = 1
+pin A12 = 2
+pin A13 = 3
+pin A14 = 4
+pin A15 = 5
+
+pin D0 = 14
+pin D1 = 15
+pin D2 = 12
+pin D3 = 8
+pin D4 = 7
+pin D5 = 9
+pin D6 = 10
+pin D7 = 13
+
+pin CLK = 6
+pin nWAIT = 24
+pin nINT = 16
+pin nNMI = 17
+pin nRESET = 26
+pin nBUSREQ = 25
+pin nHALT = 18
+pin nMREQ = 19
+pin nIOREQ = 20
+pin nRD = 21
+pin nWR = 22
+pin nBUSAK = 23
+pin nM1 = 27
+pin nRFSH = 28
+
+pin VCC = 11
+pin GND = 29
+
+; ~RD низкий уровень указывает, что ЦП выполняет цикл чтения данных из памяти или устройства ввода-вывода. 
+; ~WR низкий уровень указывает, что процессор выдает на ШД данные, предназначенные для записи в адресованную ячейку памяти или устройство вывода

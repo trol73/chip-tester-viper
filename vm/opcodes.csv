@@ -1,0 +1,96 @@
+range_start,range_end,mnemonic,length,operands,fields,flags_affected,action,notes
+0x00,0x00,NOP,1,,"00 000 000",,"(no operation)","MOV R0,R0; pseudonym NOP"
+0x01,0x07,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=0, Rs=1..7"
+0x08,0x08,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=1, Rs=0"
+0x09,0x09,RESERVED,1,,"00 001 001",,"HALT","MOV R1,R1 reserved"
+0x0A,0x0F,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=1, Rs=2..7"
+0x10,0x11,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=2, Rs=0..1"
+0x12,0x12,RESERVED,1,,"00 010 010",,"HALT","MOV R2,R2 reserved"
+0x13,0x17,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=2, Rs=3..7"
+0x18,0x1A,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=3, Rs=0..2"
+0x1B,0x1B,RESERVED,1,,"00 011 011",,"HALT","MOV R3,R3 reserved"
+0x1C,0x1F,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=3, Rs=4..7"
+0x20,0x23,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=4, Rs=0..3"
+0x24,0x24,RESERVED,1,,"00 100 100",,"HALT","MOV R4,R4 reserved"
+0x25,0x27,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=4, Rs=5..7"
+0x28,0x2C,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=5, Rs=0..4"
+0x2D,0x2D,RESERVED,1,,"00 101 101",,"HALT","MOV R5,R5 reserved"
+0x2E,0x2F,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=5, Rs=6..7"
+0x30,0x35,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=6, Rs=0..5"
+0x36,0x36,RESERVED,1,,"00 110 110",,"HALT","MOV R6,R6 reserved"
+0x37,0x37,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=6, Rs=7"
+0x38,0x3E,MOV,1,"Rd, Rs","00 RRR RRR",,"Rd <- Rs","Rd=7, Rs=0..6"
+0x3F,0x3F,RESERVED,1,,"00 111 111",,"HALT","MOV R7,R7 reserved"
+0x40,0x43,ADD,1,"Rd, R0","010 000 RR","C V Z N S H","Rd <- Rd + R0","Rd=R0..R3"
+0x44,0x47,ADC,1,"Rd, R0","010 001 RR","C V Z N S H","Rd <- Rd + R0 + C","Rd=R0..R3"
+0x48,0x48,SUBI,2,"v8","0x48 + v8","C V Z N S H","R0 <- R0 - v8","immediate (R0 only)"
+0x49,0x4B,SUB,1,"Rd, R0","010 010 RR","C V Z N S H","Rd <- Rd - R0","Rd=R1..R3"
+0x4C,0x4C,SBC,1,"Rd, R0","010 011 RR","C V Z N S H","Rd <- Rd - R0 - C","Rd=R0 (branchless: R0 = -C)"
+0x4D,0x4F,SBC,1,"Rd, R0","010 011 RR","C V Z N S H","Rd <- Rd - R0 - C","Rd=R1..R3"
+0x50,0x53,AND,1,"Rd, R0","010 100 RR","C=0 V=0 Z N S H=0","Rd <- Rd & R0","Rd=R0..R3"
+0x54,0x54,ORI,2,"v8","0x54 + v8","C=0 V=0 Z N S H=0","R0 <- R0 | v8","immediate (R0 only)"
+0x55,0x57,OR,1,"Rd, R0","010 101 RR","C=0 V=0 Z N S H=0","Rd <- Rd | R0","Rd=R1..R3"
+0x58,0x5B,XOR,1,"Rd, R0","010 110 RR","C=0 V=0 Z N S H=0","Rd <- Rd ^ R0","Rd=R0..R3"
+0x5C,0x5C,CMPI,2,"v8","0x5C + v8","C V Z N S H","R0 - v8 (discard)","immediate (R0 only)"
+0x5D,0x5F,CMP,1,"Rd, R0","010 111 RR","C V Z N S H","Rd - R0 (discard)","Rd=R1..R3"
+0x60,0x67,INC,1,"Rd","011 00 RRR","V Z N S (C,H no)","Rd <- Rd + 1","Rd=R0..R7"
+0x68,0x6F,DEC,1,"Rd","011 01 RRR","V Z N S (C,H no)","Rd <- Rd - 1","Rd=R0..R7"
+0x70,0x77,PUSH,1,"Rs","011 10 RRR",,"RAM[SP] <- Rs; SP--","Rs=R0..R7"
+0x78,0x7F,POP,1,"Rd","011 11 RRR",,"SP++; Rd <- RAM[SP]","Rd=R0..R7"
+0x80,0x87,MOVI,2,"Rd, v8","10 000 RRR + v8",,"Rd <- v8","Rd=R0..R7"
+0x88,0x8F,LOADI,2,"Rd, v8","10 001 RRR + v8",,"Rd <- RAM[v8]","Rd=R0..R7"
+0x90,0x97,STOREI,2,"Rs, v8","10 010 RRR + v8",,"RAM[v8] <- Rs","Rs=R0..R7"
+0x98,0x9F,LOAD,1,"Rd","10 011 RRR",,"Rd <- RAM[Z]","Rd=R0..R7 (Z = R7:R6)"
+0xA0,0xA7,STORE,1,"Rs","10 100 RRR",,"RAM[Y] <- Rs","Rs=R0..R7"
+0xA8,0xAF,NOT,1,"Rd","10 101 RRR","Z N S (C,V,H no)","Rd <- ~Rd","Rd=R0..R7"
+0xB0,0xB7,IN,2,"Rd, port8","10 110 RRR + port8",,"Rd <- PORT[port8]","Rd=R0..R7"
+0xB8,0xBF,OUT,2,"port8, Rs","10 111 RRR + port8",,"PORT[port8] <- Rs","Rs=R0..R7"
+0xC0,0xC0,OUT_CONST,3,"port8, v8","11 000 000 + port8 + v8",,"PORT[port8] <- v8",
+0xC1,0xC1,ADDI,2,"v8","0xC1 + v8","C V Z N S H","R0 <- R0 + v8","immediate (R0 only)"
+0xC2,0xC2,ROR,1,"R0","11 000 010","C Z N V S","R0 <- (R0>>1) | (C<<7)",
+0xC3,0xC3,NOP,1,,"11 000 011",,"(no operation)","RET-like NOP",
+0xC4,0xC4,XORI,2,"v8","0xC4 + v8","C=0 V=0 Z N S H=0","R0 <- R0 ^ v8","immediate (R0 only)"
+0xC5,0xC5,LSR,1,"R0","11 000 101","C Z N V S","R0 <- R0>>1; C <- out",
+0xC6,0xC6,RET,1,,"11 000 110",,"POP PC_lo; POP PC_hi; PC <- PC_hi:PC_lo",
+0xC7,0xC7,SBCI,2,"v8","0xC7 + v8","C V Z N S H","R0 <- R0 - v8 - C","immediate (R0 only)"
+0xC8,0xC8,IJMP,1,,"11 001 000",,"PC <- Z",
+0xC9,0xC9,ICALL,1,,"11 001 001",,"PUSH PC_hi; PUSH PC_lo; PC <- Z",
+0xCA,0xCA,JMP,3,"addr16","11 001 010 + v16",,"PC <- v16",
+0xCB,0xCB,CALL,3,"addr16","11 001 011 + v16",,"PUSH PC_hi; PUSH PC_lo; PC <- v16",
+0xCC,0xCC,RJMPF,2,"n8","11 001 100 + v8",,"PC <- PC + n8","forward 0..255 (from next insn)"
+0xCD,0xCD,RJMPB,2,"n8","11 001 101 + v8",,"PC <- PC - n8","backward 0..255 (from next insn)"
+0xCE,0xCE,JPC,4,"p8, addr16","11 001 110 + p8 + v16",,"if pin=0: PC <- v16",
+0xCF,0xCF,JPS,4,"p8, addr16","11 001 111 + p8 + v16",,"if pin=1: PC <- v16",
+0xD0,0xD0,SYSCALL,2,"n","11 010 000 + v8",,"call sysfunc n",
+0xD1,0xD1,ANDI,2,"v8","0xD1 + v8","C=0 V=0 Z N S H=0","R0 <- R0 & v8","immediate (R0 only)"
+0xD2,0xD2,ADCI,2,"v8","0xD2 + v8","C V Z N S H","R0 <- R0 + v8 + C","immediate (R0 only)"
+0xD8,0xD8,JNZ,3,"addr16","11 011 000 + v16",,"if Z=0: PC <- v16",
+0xD9,0xD9,JZ,3,"addr16","11 011 001 + v16",,"if Z=1: PC <- v16",
+0xDA,0xDA,JNC,3,"addr16","11 011 010 + v16",,"if C=0: PC <- v16",
+0xDB,0xDB,JC,3,"addr16","11 011 011 + v16",,"if C=1: PC <- v16",
+0xDC,0xDC,JVS,3,"addr16","11 011 100 + v16",,"if V=1: PC <- v16",
+0xDD,0xDD,JVC,3,"addr16","11 011 101 + v16",,"if V=0: PC <- v16",
+0xDE,0xDE,JP,3,"addr16","11 011 110 + v16",,"if S=0: PC <- v16",
+0xDF,0xDF,JM,3,"addr16","11 011 111 + v16",,"if S=1: PC <- v16",
+0xE0,0xE0,CALLNZ,3,"addr16","11 100 000 + v16",,"if Z=0: PUSH; PC <- v16",
+0xE1,0xE1,CALLZ,3,"addr16","11 100 001 + v16",,"if Z=1: PUSH; PC <- v16",
+0xE2,0xE2,CALLNC,3,"addr16","11 100 010 + v16",,"if C=0: PUSH; PC <- v16",
+0xE3,0xE3,CALLC,3,"addr16","11 100 011 + v16",,"if C=1: PUSH; PC <- v16",
+0xE4,0xE4,CALLVS,3,"addr16","11 100 100 + v16",,"if V=1: PUSH; PC <- v16",
+0xE5,0xE5,CALLVC,3,"addr16","11 100 101 + v16",,"if V=0: PUSH; PC <- v16",
+0xE6,0xE6,CALLP,3,"addr16","11 100 110 + v16",,"if S=0: PUSH; PC <- v16",
+0xE7,0xE7,CALLM,3,"addr16","11 100 111 + v16",,"if S=1: PUSH; PC <- v16",
+0xE8,0xE8,INC_X,1,,"11 101 000",,"X <- X + 1",
+0xE9,0xE9,DEC_X,1,,"11 101 001",,"X <- X - 1",
+0xEA,0xEA,INC_Y,1,,"11 101 010",,"Y <- Y + 1",
+0xEB,0xEB,DEC_Y,1,,"11 101 011",,"Y <- Y - 1",
+0xEC,0xEC,INC_Z,1,,"11 101 100",,"Z <- Z + 1",
+0xED,0xED,DEC_Z,1,,"11 101 101",,"Z <- Z - 1",
+0xEE,0xEE,HALT,1,,"11 101 110",,"stop program",
+0xEF,0xEF,BREAK,1,,"11 101 111",,"breakpoint",
+0xF0,0xF0,SEC,1,,"11 110 000","C=1","C <- 1",
+0xF1,0xF1,CLC,1,,"11 110 001","C=0","C <- 0",
+0xF2,0xF2,LPC,1,,"11 110 010",,"RAM[Y] <- CODE[Z]",
+0xF3,0xF3,CPB,1,,"11 110 011",,"RAM[Y++] <- CODE[Z++], while (R1--)",			LPCP,1,,"11 110 011",,"RAM[Y++] <- CODE[Z++]",
+0xF4,0xF7,RESERVED,1,,"11 110 100..111",,"HALT","reserved",
+0xF8,0xFF,RESERVED,1,,"11 111 000..111",,"HALT","reserved"
